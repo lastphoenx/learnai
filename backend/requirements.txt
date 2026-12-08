@@ -1,18 +1,18 @@
-fastapi==0.165.0
+fastapi==0.165.1
 starlette==1.10.0
-uvicorn[standard]==0.54.0
-sqlalchemy==2.1.9
+uvicorn[standard]==0.55.0
+sqlalchemy==2.1.10
 psycopg[binary]==3.3.9
 alembic==1.20.1
-pydantic-settings==2.16.3
+pydantic-settings==2.16.4
 pydantic[email]==2.14.4
 argon2-cffi==25.1.0
 cryptography==50.0.2
 python-multipart==0.0.34
-pyotp==2.12.1
+pyotp==2.12.4
 celery[redis]==5.7.0
 redis==6.4.0  # pinned: kombu[redis] (celery 5.7.x) requires redis <6.5
-httpx==0.28.1
+httpx==0.29.0
 pypdf==6.21.4
 pymupdf==1.28.2
 pymupdf-fonts==1.0.5
