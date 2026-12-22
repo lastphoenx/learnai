@@ -13,7 +13,7 @@ pyotp==2.12.1
 celery[redis]==5.7.0
 redis==6.4.0  # pinned: kombu[redis] (celery 5.7.x) requires redis <6.5
 httpx==0.28.1
-pypdf==6.21.4
+pypdf==7.2.0
 pymupdf==1.28.2
 pymupdf-fonts==1.0.5
 
