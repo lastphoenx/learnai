@@ -25,7 +25,8 @@ docker compose up -d
 # Nur benötigte Keys lesen — kein «source .env» (Secrets können @, -, Leerzeichen enthalten)
 _read_env() {
   local key="$1"
-  grep -E "^${key}=" .env 2>/dev/null | head -1 | cut -d= -f2- | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e 's/^"//' -e 's/"$//' -e "s/^'//" -e "s/'$//"
+  # grep exit 1 wenn Key fehlt — mit pipefail würde sonst deploy.sh hier abbrechen
+  grep -E "^${key}=" .env 2>/dev/null | head -1 | cut -d= -f2- | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e 's/^"//' -e 's/"$//' -e "s/^'//" -e "s/'$//" || true
 }
 _publish="$(_read_env PUBLISH_BIND)"
 _api_port="$(_read_env API_PORT)"
