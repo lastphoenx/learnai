@@ -24,8 +24,16 @@ docker compose up -d
 
 HEALTH_URL="${HEALTH_URL:-http://127.0.0.1:3000/api/v1/health}"
 echo "==> Health (über Frontend-Proxy): ${HEALTH_URL}"
-sleep 3
-if ! curl -fsS "${HEALTH_URL}"; then
+health_ok=0
+for _ in $(seq 1 15); do
+  if curl -fsS "${HEALTH_URL}" >/dev/null; then
+    health_ok=1
+    curl -fsS "${HEALTH_URL}"
+    break
+  fi
+  sleep 2
+done
+if [[ "${health_ok}" -ne 1 ]]; then
   echo ""
   echo "==> Container-Logs:"
   docker compose logs --tail 30
