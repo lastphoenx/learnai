@@ -22,8 +22,15 @@ echo "==> Build & start"
 docker compose build
 docker compose up -d
 
-HEALTH_URL="${HEALTH_URL:-http://127.0.0.1:3000/api/v1/health}"
-echo "==> Health (über Frontend-Proxy): ${HEALTH_URL}"
+set -a
+# shellcheck disable=SC1091
+source .env
+set +a
+_publish="${PUBLISH_BIND:-127.0.0.1}"
+_api_port="${API_PORT:-8000}"
+# Prod bindet oft nur PUBLISH_BIND (LAN-IP), nicht 127.0.0.1 — siehe .env.example HEALTH_URL
+HEALTH_URL="${HEALTH_URL:-http://${_publish}:${_api_port}/api/v1/health}"
+echo "==> Health: ${HEALTH_URL}"
 health_ok=0
 for _ in $(seq 1 15); do
   if curl -fsS "${HEALTH_URL}" >/dev/null; then
