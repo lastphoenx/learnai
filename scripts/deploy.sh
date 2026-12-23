@@ -22,12 +22,16 @@ echo "==> Build & start"
 docker compose build
 docker compose up -d
 
-set -a
-# shellcheck disable=SC1091
-source .env
-set +a
-_publish="${PUBLISH_BIND:-127.0.0.1}"
-_api_port="${API_PORT:-8000}"
+# Nur benötigte Keys lesen — kein «source .env» (Secrets können @, -, Leerzeichen enthalten)
+_read_env() {
+  local key="$1"
+  grep -E "^${key}=" .env 2>/dev/null | head -1 | cut -d= -f2- | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e 's/^"//' -e 's/"$//' -e "s/^'//" -e "s/'$//"
+}
+_publish="$(_read_env PUBLISH_BIND)"
+_api_port="$(_read_env API_PORT)"
+HEALTH_URL="$(_read_env HEALTH_URL)"
+_publish="${_publish:-127.0.0.1}"
+_api_port="${_api_port:-8000}"
 # Prod bindet oft nur PUBLISH_BIND (LAN-IP), nicht 127.0.0.1 — siehe .env.example HEALTH_URL
 HEALTH_URL="${HEALTH_URL:-http://${_publish}:${_api_port}/api/v1/health}"
 echo "==> Health: ${HEALTH_URL}"
